@@ -1,0 +1,55 @@
+# config/default.yaml  (SRS Rev. 4 §5.9 canonical values)
+
+acquisition:
+  sample_rate:         2560000       # ≤ 2.56 MS/s  §4.2.1
+  dwell_seconds:       5.0           # T_dwell §5.5 Gap A-06
+  center_freq_hz:      98000000.0
+  vga_gain_db:         30.0          # Fixed VGA §7.2
+  vpk_limit_dbfs:      -3.0          # §7.1 Eq.(17)
+  enob:                6.75          # §4.6.2 / Gap A-01
+  overdrive_factor:    1.0           # 1.5 for clipping test §7.5
+  cfo_hz:              100.0         # < 200 Hz §7.3 / §5.9
+  noise_figure_db:     6.0           # NF RTL2832U §5.9
+  fading_enabled:      true
+  fading_model:        rayleigh      # OI-02 primary
+  rician_k_db:         6.0           # OI-02 secondary
+  doppler_hz:          3.0           # Pedestrian, 98 MHz OI-02
+  fading_n_sinusoids:  8             # OI-02 Jakes N
+  fading_seed:         42            # seed = 42+i §5.1 Gap A-02
+  rds_nominal_amplitude: 0.05
+  pilot_amplitude:     0.09          # 9% peak deviation §5.6 Gap A-07
+  pilot_freq_hz:       19000.0
+  blanking_samples:    1024          # §5.7 Gap A-08
+  interferer_offset_hz: 1500.0       # Beat injection OI-04
+
+processing:
+  channel_psd:
+    nfft:              4096          # §4.3 Step 4
+    window:            hann
+    overlap_fraction:  0.5
+  beat_psd:
+    nfft:              32768         # OI-04 exactly
+    ema_alpha:         0.1           # §5.2 Gap A-03
+  sir:
+    target_bw_hz:      75000         # ±75 kHz §5.4 Gap A-05
+    adj_mask_inner_hz: 100000        # §5.4
+    adj_mask_outer_hz: 300000
+  rds:
+    subcarrier_freq_hz: 57000.0
+    noise_bw_hz:       4000.0
+    ber_threshold:     0.01          # OI-03
+  pilot:
+    center_hz:         19000.0
+    window_hz:         100.0         # ±100 Hz §5.6
+    sigma_threshold:   0.20          # 20% OI-03 fallback
+
+classification:
+  sir_threshold_db:    3.0           # §6.3
+  min_dwell_seconds:   5.0           # §6.3 snapshot guard
+
+gate_oi06:
+  sir_test_points_db:  [-6, -3, 0, 3, 6]   # §3.6
+  n_trials_per_point:  10
+  criterion_1_threshold: 0.90
+  criterion_2_threshold_db: 1.0
+  criterion_3_threshold: 0.80
